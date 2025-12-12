@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        body {
+            font-family: "Helvetica", "Arial", sans-serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #000;
+        }
+        .sender {
+            margin-bottom: 40px;
+        }
+        .recipient {
+            margin-left: 50%;
+            margin-bottom: 60px;
+            padding: 10px;
+            background-color: #f9f9f9; /* Visual helper for debug, can be removed */
+            border-radius: 5px;
+        }
+        .meta {
+            text-align: right;
+            margin-bottom: 40px;
+        }
+        .object {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .content {
+            text-align: justify;
+            margin-bottom: 40px;
+        }
+        .signature {
+            text-align: right;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sender">
+        <strong>{{ sender_name }}</strong><br>
+        {{ sender_address }}<br>
+        {% if sender_phone %}Tél : {{ sender_phone }}<br>{% endif %}
+        {% if sender_email %}Email : {{ sender_email }}<br>{% endif %}
+    </div>
+
+    <div class="recipient">
+        <strong>{{ recipient_name }}</strong><br>
+        {{ recipient_address }}
+    </div>
+
+    <div class="meta">
+        Fait à {{ city }}, le {{ date }}
+    </div>
+
+    <div class="object">
+        Objet : Résiliation de l'abonnement n° {{ contract_number }}
+    </div>
+
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <div class="signature">
+        {{ sender_name }}
+    </div>
+
+</body>
+</html>

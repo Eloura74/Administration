@@ -1,0 +1,225 @@
+[
+  {
+    "id": "resiliation_box",
+    "title": "Résiliation abonnement internet",
+    "category": "Abonnements",
+    "description": "Lettre type pour résilier votre abonnement internet (Box) avec ou sans engagement.",
+    "icon": "wifi",
+    "template_name": "resiliation_box.jinja",
+    "fields": [
+      {
+        "id": "sender_name",
+        "type": "text",
+        "label": "Vos Prénom et Nom",
+        "placeholder": "Jean Dupont",
+        "required": true
+      },
+      {
+        "id": "sender_address",
+        "type": "address",
+        "label": "Votre Adresse",
+        "placeholder": "12 rue de la Paix, 75000 Paris",
+        "required": true
+      },
+      {
+        "id": "sender_phone",
+        "type": "text",
+        "label": "Votre Téléphone",
+        "placeholder": "06 01 02 03 04",
+        "required": false
+      },
+      {
+        "id": "sender_email",
+        "type": "email",
+        "label": "Votre Email",
+        "placeholder": "jean.dupont@email.com",
+        "required": false
+      },
+      {
+        "id": "recipient_name",
+        "type": "text",
+        "label": "Nom de l'opérateur",
+        "placeholder": "Orange / Free / SFR...",
+        "required": true
+      },
+      {
+        "id": "recipient_address",
+        "type": "address",
+        "label": "Adresse du service résiliation",
+        "required": true
+      },
+      {
+        "id": "contract_number",
+        "type": "text",
+        "label": "Numéro de contrat / abonné",
+        "required": true
+      },
+      {
+        "id": "reason",
+        "type": "select",
+        "label": "Motif de résiliation",
+        "options": ["Fin d'engagement", "Déménagement", "Hausse de tarif", "Autre"],
+        "required": true
+      },
+      {
+        "id": "date_fin",
+        "type": "date",
+        "label": "Date de fin souhaitée (optionnel)",
+        "required": false
+      },
+      {
+        "id": "city",
+        "type": "text",
+        "label": "Fait à",
+        "placeholder": "Paris",
+        "required": true
+      },
+      {
+        "id": "date",
+        "type": "date",
+        "label": "Le",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "demission",
+    "title": "Lettre de démission",
+    "category": "Travail",
+    "description": "Pour démissionner de son poste (CDI/CDD) avec ou sans préavis.",
+    "icon": "briefcase",
+    "template_name": "demission.jinja",
+    "fields": [
+      { "id": "sender_name", "type": "text", "label": "Vos Prénom et Nom", "required": true },
+      { "id": "sender_address", "type": "address", "label": "Votre Adresse", "required": true },
+      { "id": "recipient_name", "type": "text", "label": "Employeur (Entreprise)", "required": true },
+      { "id": "recipient_address", "type": "address", "label": "Adresse de l'entreprise", "required": true },
+      { "id": "job_title", "type": "text", "label": "Intitulé du poste", "required": true },
+      { "id": "start_date", "type": "date", "label": "Date de début de contrat", "required": false },
+      { "id": "notice_period", "type": "select", "label": "Effectuez-vous le préavis ?", "options": ["Oui", "Non (Demande de dispense)"], "required": true },
+      { "id": "notice_duration", "type": "text", "label": "Durée du préavis", "placeholder": "Ex: 3 mois", "condition": "notice_period == Oui", "required": true },
+      { "id": "end_date", "type": "date", "label": "Date de fin souhaitée", "required": true },
+      { "id": "city", "type": "text", "label": "Fait à", "required": true },
+      { "id": "date", "type": "date", "label": "Le", "required": true }
+    ]
+  },
+  {
+    "id": "preavis_logement",
+    "title": "Préavis de départ (Logement)",
+    "category": "Logement",
+    "description": "Résilier son bail de location (Zone tendue ou préavis classique).",
+    "icon": "home",
+    "template_name": "preavis_logement.jinja",
+    "fields": [
+      { "id": "sender_name", "type": "text", "label": "Vos Prénom et Nom", "required": true },
+      { "id": "sender_address", "type": "address", "label": "Adresse du logement concerné", "required": true },
+      { "id": "recipient_name", "type": "text", "label": "Propriétaire / Agence", "required": true },
+      { "id": "recipient_address", "type": "address", "label": "Adresse du propriétaire", "required": true },
+      { "id": "reason", "type": "select", "label": "Motif (détermine la durée)", "options": ["Préavis classique (3 mois)", "Zone tendue", "Perte d'emploi / Mutation"], "required": true },
+      { "id": "end_date", "type": "date", "label": "Date de départ des lieux", "required": true },
+      { "id": "city", "type": "text", "label": "Fait à", "required": true },
+      { "id": "date", "type": "date", "label": "Le", "required": true }
+    ]
+  },
+  {
+    "id": "mise_en_demeure",
+    "title": "Mise en demeure de payer",
+    "category": "Juridique",
+    "description": "Dernier avertissement avant poursuites pour récupérer une somme due.",
+    "icon": "gavel",
+    "template_name": "mise_en_demeure.jinja",
+    "fields": [
+      { "id": "sender_name", "type": "text", "label": "Vos Prénom et Nom", "required": true },
+      { "id": "sender_address", "type": "address", "label": "Votre Adresse", "required": true },
+      { "id": "recipient_name", "type": "text", "label": "Débiteur (Personne qui doit payer)", "required": true },
+      { "id": "recipient_address", "type": "address", "label": "Adresse du débiteur", "required": true },
+      { "id": "invoice_number", "type": "text", "label": "Numéro de facture / dette", "required": true },
+      { "id": "invoice_date", "type": "date", "label": "Date de la facture", "required": true },
+      { "id": "amount", "type": "text", "label": "Montant dû (€)", "required": true },
+      { "id": "deadline_days", "type": "select", "label": "Délai accordé (jours)", "options": ["8", "15"], "required": true },
+      { "id": "city", "type": "text", "label": "Fait à", "required": true },
+      { "id": "date", "type": "date", "label": "Le", "required": true }
+    ]
+  },
+  {
+    "id": "contestation_amende",
+    "title": "Contestation d'amende",
+    "category": "Auto / Juridique",
+    "description": "Contester un PV de stationnement ou un excès de vitesse.",
+    "icon": "car",
+    "template_name": "contestation_amende.jinja",
+    "fields": [
+      { "id": "sender_name", "type": "text", "label": "Vos Prénom et Nom", "required": true },
+      { "id": "sender_address", "type": "address", "label": "Votre Adresse", "required": true },
+      { "id": "recipient_name", "type": "text", "label": "Destinataire", "placeholder": "Officier du Ministère Public", "required": true },
+      { "id": "recipient_address", "type": "address", "label": "Adresse (sur l'avis)", "required": true },
+      { "id": "fine_number", "type": "text", "label": "Numéro de l'avis de contravention", "required": true },
+      { "id": "fine_date", "type": "date", "label": "Date de l'avis", "required": true },
+      { "id": "license_plate", "type": "text", "label": "Immatriculation du véhicule", "required": true },
+      { "id": "reason", "type": "select", "label": "Motif de contestation", "options": ["Véhicule volé / vendu", "Ce n'était pas moi au volant", "Autre motif légitime"], "required": true },
+      { "id": "city", "type": "text", "label": "Fait à", "required": true },
+      { "id": "date", "type": "date", "label": "Le", "required": true }
+    ]
+  },
+  {
+    "id": "reclamation",
+    "title": "Lettre de réclamation",
+    "category": "Administratif",
+    "description": "Pour signaler un problème ou contester une décision/facture.",
+    "icon": "alert-circle",
+    "template_name": "reclamation.jinja",
+    "fields": [
+      { "id": "sender_name", "type": "text", "label": "Vos Prénom et Nom", "required": true },
+      { "id": "sender_address", "type": "address", "label": "Votre Adresse", "required": true },
+      { "id": "recipient_name", "type": "text", "label": "Destinataire", "required": true },
+      { "id": "recipient_address", "type": "address", "label": "Adresse du destinataire", "required": true },
+      { "id": "reference_type", "type": "select", "label": "Type de référence", "options": ["la facture", "le contrat", "la commande", "le courrier"], "required": true },
+      { "id": "reference_number", "type": "text", "label": "Numéro de référence", "required": true },
+      { "id": "reference_date", "type": "date", "label": "Date de référence", "required": true },
+      { "id": "problem_description", "type": "textarea", "label": "Description du problème", "placeholder": "Expliquez clairement le problème rencontré...", "required": true },
+      { "id": "solution_requested", "type": "textarea", "label": "Solution demandée (optionnel)", "placeholder": "Remboursement, échange, réparation...", "required": false },
+      { "id": "city", "type": "text", "label": "Fait à", "required": true },
+      { "id": "date", "type": "date", "label": "Le", "required": true }
+    ]
+  },
+  {
+    "id": "delai_paiement",
+    "title": "Demande de délai de paiement",
+    "category": "Finances",
+    "description": "Demander un échelonnement ou un report de paiement pour une facture.",
+    "icon": "clock",
+    "template_name": "delai_paiement.jinja",
+    "fields": [
+      { "id": "sender_name", "type": "text", "label": "Vos Prénom et Nom", "required": true },
+      { "id": "sender_address", "type": "address", "label": "Votre Adresse", "required": true },
+      { "id": "recipient_name", "type": "text", "label": "Créancier (Organisme/Société)", "required": true },
+      { "id": "recipient_address", "type": "address", "label": "Adresse du créancier", "required": true },
+      { "id": "invoice_number", "type": "text", "label": "Numéro de facture", "required": true },
+      { "id": "invoice_date", "type": "date", "label": "Date de la facture", "required": true },
+      { "id": "amount", "type": "text", "label": "Montant (€)", "required": true },
+      { "id": "reason", "type": "textarea", "label": "Motif de la difficulté", "placeholder": "Perte d'emploi, dépenses imprévues...", "required": true },
+      { "id": "proposal_type", "type": "select", "label": "Type de proposition", "options": ["Report de paiement", "Echelonnement"], "required": true },
+      { "id": "proposed_date", "type": "date", "label": "Date de paiement proposée", "condition": "proposal_type == Report de paiement", "required": true },
+      { "id": "schedule_details", "type": "textarea", "label": "Détails de l'échelonnement", "placeholder": "Ex: 50€ par mois pendant 3 mois...", "condition": "proposal_type == Echelonnement", "required": true },
+      { "id": "city", "type": "text", "label": "Fait à", "required": true },
+      { "id": "date", "type": "date", "label": "Le", "required": true }
+    ]
+  },
+  {
+    "id": "attestation_honneur",
+    "title": "Attestation sur l'honneur",
+    "category": "Administratif",
+    "description": "Document officiel pour certifier l'exactitude d'un fait.",
+    "icon": "file-check",
+    "template_name": "attestation_honneur.jinja",
+    "fields": [
+      { "id": "sender_name", "type": "text", "label": "Vos Prénom et Nom", "required": true },
+      { "id": "sender_address", "type": "address", "label": "Votre Adresse", "required": true },
+      { "id": "birth_date", "type": "date", "label": "Date de naissance", "required": true },
+      { "id": "birth_place", "type": "text", "label": "Lieu de naissance", "required": true },
+      { "id": "declaration_content", "type": "textarea", "label": "Je déclare sur l'honneur que :", "placeholder": "Ex: Je réside bien à l'adresse indiquée ci-dessus...", "required": true },
+      { "id": "city", "type": "text", "label": "Fait à", "required": true },
+      { "id": "date", "type": "date", "label": "Le", "required": true }
+    ]
+  }
+]

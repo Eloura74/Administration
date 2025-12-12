@@ -1,0 +1,20 @@
+{% extends "base.jinja" %}
+
+{% block content %}
+<p>Madame, Monsieur,</p>
+
+<p>Je fais suite à {{ reference_type }} n° <strong>{{ reference_number }}</strong> en date du {{ reference_date }}.</p>
+
+<p>Par la présente, je souhaite vous faire part de mon mécontentement concernant :</p>
+<p><strong>{{ problem_description }}</strong></p>
+
+{% if solution_requested %}
+<p>En conséquence, je vous demande de bien vouloir {{ solution_requested }}.</p>
+{% else %}
+<p>En conséquence, je vous demande de bien vouloir procéder à la régularisation de la situation dans les plus brefs délais.</p>
+{% endif %}
+
+<p>Vous trouverez ci-joint les copies des pièces justificatives appuyant ma demande.</p>
+
+<p>Dans l'attente d'une réponse favorable de votre part, je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.</p>
+{% endblock %}

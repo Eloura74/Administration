@@ -1,0 +1,20 @@
+{% extends "base.jinja" %}
+
+{% block content %}
+<p>Madame, Monsieur,</p>
+
+<p>Par la présente, je vous informe de ma décision de démissionner de mon poste de <strong>{{ job_title }}</strong> que j'occupe au sein de votre entreprise depuis le {{ start_date }}.</p>
+
+{% if notice_period == "Oui" %}
+<p>J'effectuerai mon préavis d'une durée de {{ notice_duration }}, comme prévu par mon contrat de travail / la convention collective.</p>
+<p>Par conséquent, mon contrat prendra fin le {{ end_date }} au soir.</p>
+{% else %}
+<p>Je sollicite une dispense de préavis afin de quitter l'entreprise le {{ end_date }}. Je vous remercie par avance de l'attention que vous porterez à cette demande.</p>
+{% endif %}
+
+<p>À cette date, je vous demanderai de bien vouloir me remettre mon certificat de travail, mon reçu pour solde de tout compte ainsi que mon attestation Pôle Emploi.</p>
+
+<p>Je reste à votre disposition pour assurer la passation de mes dossiers dans les meilleures conditions.</p>
+
+<p>Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.</p>
+{% endblock %}

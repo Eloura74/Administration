@@ -1,0 +1,28 @@
+{% extends "base.jinja" %}
+
+{% block content %}
+<h2 style="text-align: center; text-decoration: underline; margin-bottom: 30px;">ATTESTATION SUR L'HONNEUR</h2>
+
+<p>Je soussigné(e),</p>
+
+<p><strong>{{ sender_name }}</strong>,</p>
+<p>Né(e) le {{ birth_date }} à {{ birth_place }},</p>
+<p>Demeurant au {{ sender_address }},</p>
+
+<p>Atteste sur l'honneur que :</p>
+
+<p style="margin: 20px 0; padding: 10px; border-left: 3px solid #ccc; font-style: italic;">
+{{ declaration_content }}
+</p>
+
+<p>J'ai pris connaissance des sanctions pénales encourues par l'auteur d'une fausse attestation.</p>
+
+<p>Fait pour servir et valoir ce que de droit.</p>
+
+<div style="margin-top: 50px; text-align: right;">
+    <p>Fait à {{ city }}, le {{ date }}</p>
+    <p>Signature</p>
+    <br><br>
+    <p>{{ sender_name }}</p>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.jinja" %}
+
+{% block content %}
+<h2 style="text-align: center; margin-bottom: 30px;">MISE EN DEMEURE</h2>
+
+<p>Madame, Monsieur,</p>
+
+<p>Sauf erreur ou omission de ma part, je constate que je n'ai toujours pas reçu le règlement de la facture n° <strong>{{ invoice_number }}</strong> datée du {{ invoice_date }}, pour un montant de <strong>{{ amount }} €</strong>.</p>
+
+<p>Malgré mes précédentes relances, cette somme reste impayée à ce jour.</p>
+
+<p>Par la présente, <strong>je vous mets en demeure de me régler la somme de {{ amount }} € sous un délai de {{ deadline_days }} jours</strong> à compter de la réception de ce courrier.</p>
+
+<p>À défaut de paiement dans ce délai, je me verrai contraint d'engager les procédures légales nécessaires pour recouvrer ma créance, ce qui pourrait engendrer des frais supplémentaires à votre charge.</p>
+
+<p>Si votre paiement a été effectué récemment, je vous prie de ne pas tenir compte de ce courrier.</p>
+
+<p>Dans l'attente de votre règlement, je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.</p>
+{% endblock %}

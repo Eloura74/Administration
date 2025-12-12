@@ -1,0 +1,22 @@
+{% extends "base.jinja" %}
+
+{% block content %}
+<p>Madame, Monsieur,</p>
+
+<p>Je vous écris concernant la facture n° <strong>{{ invoice_number }}</strong> d'un montant de <strong>{{ amount }} €</strong>, datée du {{ invoice_date }}.</p>
+
+<p>Je rencontre actuellement des difficultés financières passagères dues à : {{ reason }}.</p>
+
+<p>C'est pourquoi je sollicite de votre bienveillance un délai de paiement pour cette facture.</p>
+
+{% if proposal_type == "Echelonnement" %}
+<p>Je vous propose de régler cette somme en plusieurs fois, selon l'échéancier suivant :</p>
+<p>{{ schedule_details }}</p>
+{% else %}
+<p>Je vous propose de régler la totalité de la somme le {{ proposed_date }}.</p>
+{% endif %}
+
+<p>Je vous remercie par avance de l'attention que vous porterez à ma demande et reste à votre disposition pour tout complément d'information.</p>
+
+<p>Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.</p>
+{% endblock %}

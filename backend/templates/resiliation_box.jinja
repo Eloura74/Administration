@@ -1,0 +1,29 @@
+{% extends "base.jinja" %}
+
+{% block content %}
+<p>Madame, Monsieur,</p>
+
+<p>Par la présente, je vous informe de ma volonté de résilier mon abonnement internet référencé sous le numéro <strong>{{ contract_number }}</strong>.</p>
+
+{% if reason == "Fin d'engagement" %}
+<p>Mon contrat arrivant à échéance, je souhaite y mettre fin conformément aux conditions générales de vente.</p>
+{% elif reason == "Déménagement" %}
+<p>Je résilie mon contrat pour cause de déménagement.</p>
+{% elif reason == "Hausse de tarif" %}
+<p>Je refuse la modification tarifaire que vous m'avez notifiée et résilie donc mon contrat sans frais, conformément à l'article L224-33 du Code de la consommation.</p>
+{% else %}
+<p>Je souhaite résilier mon contrat pour le motif suivant : {{ reason }}.</p>
+{% endif %}
+
+{% if date_fin %}
+<p>Je souhaite que cette résiliation prenne effet le {{ date_fin }}.</p>
+{% else %}
+<p>Je souhaite que cette résiliation prenne effet dans les meilleurs délais, conformément au délai de préavis contractuel (généralement 10 jours après réception de ce courrier).</p>
+{% endif %}
+
+<p>Je vous prie de bien vouloir m'envoyer une confirmation écrite de la prise en compte de ma demande ainsi que la facture de clôture de compte.</p>
+
+<p>Je vous prie également de suspendre tout prélèvement automatique sur mon compte bancaire à compter de la date de résiliation effective.</p>
+
+<p>Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.</p>
+{% endblock %}

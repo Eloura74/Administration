@@ -1,0 +1,22 @@
+{% extends "base.jinja" %}
+
+{% block content %}
+<p>Madame, Monsieur l'Officier du Ministère Public,</p>
+
+<p>Je conteste par la présente l'avis de contravention n° <strong>{{ fine_number }}</strong> du {{ fine_date }}, concernant le véhicule immatriculé <strong>{{ license_plate }}</strong>.</p>
+
+<p>Je conteste cette infraction pour le motif suivant :</p>
+<p><strong>{{ reason }}</strong></p>
+
+{% if reason == "Véhicule volé / vendu" %}
+<p>Je joins à ce courrier la copie du dépôt de plainte / certificat de cession.</p>
+{% elif reason == "Ce n'était pas moi au volant" %}
+<p>Je demande le cliché pris par le radar automatique pour prouver que je n'étais pas le conducteur.</p>
+{% endif %}
+
+<p>Vous trouverez ci-joint l'original de l'avis de contravention ainsi que le formulaire de requête en exonération complété.</p>
+
+<p>Je vous sollicite donc pour l'annulation de cette contravention et le classement sans suite de cette affaire.</p>
+
+<p>Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.</p>
+{% endblock %}

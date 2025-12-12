@@ -1,0 +1,22 @@
+{% extends "base.jinja" %}
+
+{% block content %}
+<p>Madame, Monsieur,</p>
+
+<p>Par la présente, je vous donne congé du logement que j'occupe situé au :<br>
+<strong>{{ sender_address }}</strong>.</p>
+
+{% if reason == "Zone tendue" %}
+<p>Le logement étant situé dans une "zone tendue" (décret n° 2013-392 du 10 mai 2013), le délai de préavis est réduit à <strong>un mois</strong>.</p>
+{% elif reason == "Perte d'emploi / Mutation" %}
+<p>Bénéficiant d'un motif légal de réduction de préavis ({{ reason }}), mon départ se fera sous un délai d'<strong>un mois</strong>. Vous trouverez le justificatif ci-joint.</p>
+{% else %}
+<p>Conformément à la loi, je respecterai un délai de préavis de <strong>trois mois</strong>.</p>
+{% endif %}
+
+<p>En conséquence, le bail prendra fin le <strong>{{ end_date }}</strong>, date à laquelle je libérerai les lieux et vous rendrai les clés.</p>
+
+<p>Je me tiens à votre disposition pour convenir d'un rendez-vous afin d'établir l'état des lieux de sortie.</p>
+
+<p>Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.</p>
+{% endblock %}
